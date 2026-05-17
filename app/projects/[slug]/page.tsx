@@ -350,9 +350,11 @@ export default function ProjectDetailPage({
         </div>
 
         <SectionLabel>Key Design Features</SectionLabel>
-        <h2 className="mt-3 mb-10 text-3xl font-black tracking-tighter text-white sm:text-4xl">
+        <h2 className="mt-3 mb-3 text-3xl font-black tracking-tighter text-white sm:text-4xl">
           Take a closer look
         </h2>
+
+        <div className="relative rounded-[2.5rem] border border-white/10 bg-neutral-950/40 backdrop-blur-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.15),0_25px_50px_-12px_rgba(0,0,0,0.5)] p-8 sm:p-12">
 
         {/* ══════════════════════════════════════════════════════════
             MOBILNI VETEV — karusel s plovouci kartou (skryty od lg)
@@ -449,12 +451,6 @@ export default function ProjectDetailPage({
                     }`}
                   >
                     <div className="px-5 py-4">
-                      <div className="mb-2 flex items-center gap-2.5">
-                        <span className={`h-2 w-2 flex-shrink-0 rounded-full ${feature.dotColor}`} aria-hidden="true" />
-                        <p className="text-xs font-semibold uppercase tracking-widest text-white/45">
-                          {feature.name}
-                        </p>
-                      </div>
                       <p className="text-sm leading-relaxed text-white/65">{feature.description}</p>
                     </div>
                   </div>
@@ -507,45 +503,50 @@ export default function ProjectDetailPage({
             {/* Accordion feature list */}
             <div className="flex-1" role="list" aria-label="Seznam designovych funkci">
               {productFeatures.map((feature, i) => (
-                <div key={feature.id} role="listitem">
-                  <button
-                    onClick={() => setActiveFeature(i)}
-                    aria-expanded={activeFeature === i}
-                    aria-controls={`feature-panel-${i}`}
-                    className="flex w-full items-center gap-3 rounded-2xl px-3 py-3 text-left transition-all duration-200 hover:bg-white/[0.025]"
-                  >
-                    {activeFeature === i ? (
-                      <span
-                        className={`h-5 w-5 flex-shrink-0 rounded-full ${feature.dotColor} ${feature.dotGlow} transition-all duration-300`}
-                        aria-hidden="true"
-                      />
-                    ) : (
-                      <span
-                        className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full border border-white/20 text-white/35 transition-all duration-200"
-                        aria-hidden="true"
-                      >
-                        <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
-                          <path d="M4 1V7M1 4H7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                        </svg>
-                      </span>
-                    )}
-                    <span className={`text-sm font-semibold transition-colors duration-200 ${activeFeature === i ? 'text-white' : 'text-white/55'}`}>
-                      {feature.name}
-                    </span>
-                  </button>
+                <div key={feature.id} role="listitem" className="mb-2">
 
+                  {/* Pill button — grid 1fr→0fr pro plynulou výšku */}
+                  <div className={`grid transition-[grid-template-rows,opacity] duration-[420ms] ease-[cubic-bezier(0.4,0,0.2,1)] ${
+                    activeFeature === i ? 'grid-rows-[0fr] opacity-0' : 'grid-rows-[1fr] opacity-100'
+                  }`}>
+                    <div className="overflow-hidden">
+                      <button
+                        onClick={() => setActiveFeature(i)}
+                        aria-expanded={activeFeature === i}
+                        aria-controls={`feature-panel-${i}`}
+                        className="flex w-full items-center gap-3 rounded-full px-4 py-3 pb-[13px] text-left bg-white/[0.05] hover:bg-white/[0.08] transition-colors duration-200"
+                      >
+                        <span
+                          className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full border border-white/25 text-white/40"
+                          aria-hidden="true"
+                        >
+                          <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
+                            <path d="M4 1V7M1 4H7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                          </svg>
+                        </span>
+                        <span className="text-sm font-semibold text-white/70">{feature.name}</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Description card — grid 0fr→1fr + translateY slide */}
                   <div
                     id={`feature-panel-${i}`}
                     role="region"
                     aria-hidden={activeFeature !== i}
-                    className={`overflow-hidden transition-all duration-500 ease-in-out ${
-                      activeFeature === i ? 'max-h-[180px] opacity-100' : 'max-h-0 opacity-0'
+                    className={`grid transition-[grid-template-rows,opacity] duration-[420ms] ease-[cubic-bezier(0.4,0,0.2,1)] ${
+                      activeFeature === i ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
                     }`}
                   >
-                    <div className="mb-2 ml-3 mt-1 rounded-2xl border border-white/[0.05] bg-white/[0.03] px-4 py-4 backdrop-blur-sm">
-                      <p className="text-sm leading-relaxed text-white/65">{feature.description}</p>
+                    <div className="overflow-hidden">
+                      <div className={`rounded-2xl bg-white/[0.07] px-4 py-4 transition-transform duration-[420ms] ease-[cubic-bezier(0.4,0,0.2,1)] ${
+                        activeFeature === i ? 'translate-y-0' : 'translate-y-2'
+                      }`}>
+                        <p className="text-sm leading-relaxed text-white/80">{feature.description}</p>
+                      </div>
                     </div>
                   </div>
+
                 </div>
               ))}
             </div>
@@ -583,6 +584,7 @@ export default function ProjectDetailPage({
             </div>
           </div>
         </div>
+        </div>{/* /liquid-glass */}
       </section>
 
       {/* The Solution section removed */}
